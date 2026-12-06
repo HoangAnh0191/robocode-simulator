@@ -40,8 +40,13 @@ function scrLine(line, txt, right) {
   }
   const row = rows[n - 1];
   if (row) {
-    const fs = parseFloat(getComputedStyle(scr).fontSize) || 11;
-    const cols = Math.max(8, Math.floor((scr.clientWidth - 10) / (fs * 0.605)));
+    const sp = document.createElement('span');
+    sp.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
+    sp.textContent = '0000000000';
+    scr.appendChild(sp);
+    const cw = sp.getBoundingClientRect().width / 10 || 7;
+    sp.remove();
+    const cols = Math.max(8, Math.floor((row.clientWidth || scr.clientWidth - 10) / cw));
     const s = String(txt ?? ''), buf = row.textContent.padEnd(cols, ' ').slice(0, cols).split('');
     const start = right ? Math.max(0, cols - s.length) : 0;
     for (let i = 0; i < s.length && start + i < cols; i++) buf[start + i] = s[i];

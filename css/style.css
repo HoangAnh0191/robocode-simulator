@@ -234,8 +234,8 @@ body.running .tools button[data-act=undo],body.running .tools button[data-act=re
   z-index: 100 !important;
 }
 
-#scr{display:none;position:absolute;inset:0;z-index:7;background:#000;color:#fff;overflow:hidden;grid-template-rows:repeat(var(--n,10),1fr);padding:0 5px;font-family:"Courier New",ui-monospace,Consolas,monospace;font-weight:700}
-#scr .sr{white-space:pre;overflow:hidden;line-height:1;display:flex;align-items:center}
+#scr{display:none;position:absolute;inset:0;z-index:7;background:#000;color:#fff;overflow:hidden;grid-template-rows:repeat(var(--n,10),1fr);padding:0 3px;font-family:"Courier New",ui-monospace,Consolas,monospace;font-weight:700}
+#scr .sr{white-space:pre;overflow:hidden;line-height:1;display:flex;align-items:center;justify-content:center}
 .lcd.on #scr{display:grid}
 .lcd.on::before,.lcd.on::after{display:none}
 .btn{cursor:pointer;touch-action:none;user-select:none;pointer-events:auto}
