@@ -18,6 +18,7 @@
   </aside>
 
   <main class="ws" aria-label="Vùng lập trình"><div id="wsc"></div>
+    <div id="errbox" hidden><span id="errmsg"></span><button type="button" id="errx">&#10005;</button></div>
     <div class="tools">
       <button type="button" data-act="undo" class="dis" title="Hoàn tác (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M4 8h9a5 5 0 0 1 0 10H8"/><path d="M8 4 4 8l4 4"/></svg></button>
       <button type="button" data-act="redo" class="dis" title="Làm lại (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="M20 8h-9a5 5 0 0 0 0 10h5"/><path d="M16 4l4 4-4 4"/></svg></button>
@@ -32,18 +33,67 @@
     <div id="brand"><img src="assets/logo.png" alt="EDUKIDS" onerror="this.style.display='none'"><label>Tên file<input id="fname" type="text" value="Project 1" maxlength="24" spellcheck="false" autocomplete="off"></label></div>
     <button type="button" id="shot" title="Chụp màn hình"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span>Chụp màn hình</span></button>
     <button type="button" id="helpbtn" title="Hướng dẫn"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5M12 6.5C14 5 17 4.6 20.5 5v13c-3.5-.4-6.5 0-8.5 1.5M12 6.5v13"/></svg><span>Hướng dẫn sử dụng</span></button>
-    <div class="rb"><div class="robot"><div class="face">
-      <div class="lcd">
-        <span class="t1">Run Program</span>
-        <img class="bt" alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 30%27%3E%3Cpath d=%27M3 9l14 12-7 6V3l7 6L3 21%27 fill=%27none%27 stroke=%27%235fe0da%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-        <span class="t2">3.7 V</span>
-        <div class="proj"><div class="pl"></div><em>Project 1</em></div>
-        <div class="fold"></div>
-        <div id="scr"></div>
-        <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="watchers" hidden></div>
+    <div class="stage" id="stage">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="fan-wrap" id="fanModel" hidden>
+        <svg class="fan-motor" viewBox="0 0 220 380" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".12" stop-color="#dcdfe4"/><stop offset=".88" stop-color="#dcdfe4"/><stop offset="1" stop-color="#f2f3f5"/></linearGradient>
+          </defs>
+          <rect x="10" y="6" width="200" height="368" rx="10" fill="url(#mg)" stroke="#b4bac2" stroke-width="2"/>
+          <rect x="78" y="294" width="64" height="80" rx="4" fill="#d0d4da" stroke="#aeb4bc" stroke-width="1.5"/>
+          <circle cx="110" cy="108" r="88" fill="#4ab8dc" stroke="#3698b8" stroke-width="2"/>
+          <circle cx="110" cy="48" r="19" fill="#dfe2e6" stroke="#2c7a94" stroke-width="2"/>
+          <circle cx="110" cy="168" r="19" fill="#dfe2e6" stroke="#2c7a94" stroke-width="2"/>
+          <circle cx="50" cy="108" r="19" fill="#dfe2e6" stroke="#2c7a94" stroke-width="2"/>
+          <circle cx="170" cy="108" r="19" fill="#dfe2e6" stroke="#2c7a94" stroke-width="2"/>
+          <path d="M103 91h14v10h10v14h-10v10h-14v-10H93v-14h10z" fill="#63c7e6" stroke="#2c7a94" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <svg class="fan-blade" id="fanBlade" viewBox="0 0 560 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eaee"/><stop offset="1" stop-color="#cfd3da"/></linearGradient>
+          </defs>
+          <rect x="20" y="122" width="320" height="62" rx="6" fill="url(#bg)" stroke="#9aa0a8" stroke-width="2"/>
+          <rect x="220" y="36" width="320" height="62" rx="6" fill="url(#bg)" stroke="#9aa0a8" stroke-width="2"/>
+          <rect x="200" y="88" width="160" height="44" rx="22" fill="#9ea4ad" stroke="#7d838c" stroke-width="2"/>
+          <circle cx="226" cy="110" r="15" fill="#dfe2e6" stroke="#7d838c" stroke-width="2"/>
+          <circle cx="334" cy="110" r="15" fill="#dfe2e6" stroke="#7d838c" stroke-width="2"/>
+        </svg>
       </div>
-      <div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div>
-    </div></div></div>
+      <div class="rb-box">
+        <div class="ports ports-top" id="portsP" hidden><button type="button" data-p="P1" class="on">P1</button><button type="button" data-p="P2">P2</button><button type="button" data-p="P3">P3</button><button type="button" data-p="P4">P4</button></div>
+        <div class="rb"><div class="robot"><div class="face">
+          <div class="lcd">
+            <span class="t1">Run Program</span>
+            <img class="bt" alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 30%27%3E%3Cpath d=%27M3 9l14 12-7 6V3l7 6L3 21%27 fill=%27none%27 stroke=%27%235fe0da%27 stroke-width=%272.4%27 stroke-linejoin=%27round%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+            <span class="t2">3.7 V</span>
+            <div class="proj"><div class="pl"></div><em>Project 1</em></div>
+            <div class="fold"></div>
+            <div id="scr"></div>
+            <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div>
+        </div></div></div>
+        <div class="ports ports-bot" id="portsM" hidden><button type="button" data-m="M1" class="on">M1</button><button type="button" data-m="M2">M2</button><button type="button" data-m="M3">M3</button></div>
+      </div>
+      <button type="button" class="ext-btn" id="extBtn" hidden title="Nút bấm">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="8" y="8" width="184" height="184" rx="28" fill="#4697b5" stroke="#bfc4ca" stroke-width="6"/>
+          <path d="M78 46a56 56 0 1 0 44 0M100 32v22" fill="none" stroke="#d9dde2" stroke-width="9" stroke-linecap="round"/>
+          <path d="M72 150h56" fill="none" stroke="#d9dde2" stroke-width="8" stroke-linecap="round"/>
+          <text x="100" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-size="21" font-weight="800" fill="#d9dde2">Button</text>
+          <g class="ext-btn-cap">
+            <circle cx="100" cy="96" r="46" fill="#c91d1d" stroke="#2a0a0a" stroke-width="4"/>
+            <ellipse cx="86" cy="78" rx="14" ry="8" transform="rotate(-25 86 78)" fill="rgba(255,255,255,.22)"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <div class="sim-pick">
+      <label>Mô hình<select id="modelSel"><option value="c6rcu">C6RCU</option><option value="fan">Smart Fan</option></select></label>
+      <label>Cảm biến<select id="sensorSel"><option value="none">Không có</option><option value="btn">Nút bấm</option></select></label>
+    </div>
     <div class="run"><b class="stop"></b><b class="go"></b></div>
     <div class="sb-v"></div>
   </section>
@@ -52,7 +102,6 @@
 <div id="mbd"><div class="mbx"><div class="mh"><span>Make a Block</span><button type="button" id="mbclose">&#10005;</button></div>
 <div class="mpv"><button type="button" id="mtr" title="Delete"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5" fill="none" stroke="#ff6a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="mproto"></div></div>
 <div class="mopt"><div class="mcard" data-k="n"><i class="mi n"></i><b>Add an input</b><span>number or text</span></div><div class="mcard" data-k="b"><i class="mi b"></i><b>Add an input</b><span>boolean</span></div><div class="mcard" data-k="l"><i class="mi l">text</i><b>Add a label</b></div></div>
-<label class="mwarp"><input type="checkbox" id="mwarp"> Run without screen refresh</label>
 <div class="mbt"><button type="button" id="mbcancel">Cancel</button><button type="button" class="pri" id="mok">OK</button></div></div></div>
 
 <div id="hlp"><div class="hbox"><div class="hh"><span>Hướng dẫn sử dụng giao diện</span><button type="button" id="hlpx">&#10005;</button></div><div class="hb">

@@ -89,7 +89,7 @@ const OPERATORS=place([
  O('bool',462,[{bs:1},'and',{bs:1}]),O('bool',503,[{bs:1},'or',{bs:1}]),O('bool',545,['not',{bs:1}]),
  O('round',606,['join',{in:'apple'},{in:'banana'}]),O('round',648,['letter',{in:1},'of',{in:'apple'}]),O('round',689,['length of',{in:'apple'}]),
  O('bool',731,[{in:'apple'},'contains',{in:'a'},'?']),
- O('round',792,[{in:'',n:1},'mod',{in:'',n:1}]),O('round',833,['round',{in:'',n:1}]),O('round',895,[{sel:'abs',t:'lt'},'of',{in:'',n:1}]),
+ O('round',792,[{in:'',n:1},'mod',{in:'',n:1}]),O('round',833,['round',{in:'',n:1}]),O('round',895,[{sel:'abs',t:'lt',vk:'math'},'of',{in:'',n:1}]),
  O('round',936,['Converts the string',{in:''},'to a number']),O('round',977,['Converts the number',{in:'',n:1},'to a string'])
 ]);
 IC.motor='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><g style="fill:var(--bc)"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5.8" r="1.9"/><circle cx="12" cy="18.2" r="1.9"/><circle cx="5.8" cy="12" r="1.9"/><circle cx="18.2" cy="12" r="1.9"/></g></svg>';
@@ -99,11 +99,9 @@ const MOTOR=place([
  {shape:'stack',y:126,parts:[M1,'runs at angle',{in:180},'speed',{in:50}]},
  {shape:'stack',y:181,parts:[M1,'runs at speed',{in:50}]},
  {shape:'stack',y:236,parts:['Motor',M1,'stops']},
- {shape:'stack',y:309,parts:[M1,'runs at constant speed',{in:50}]},
- {shape:'stack',y:364,parts:['Set',M1,'to run at angle',{in:180},'speed',{in:50}]},
- {shape:'stack',y:437,parts:['Set',M1,'to run',{sel:'clockwise',vk:'rot'}]},
- {shape:'stack',y:511,parts:['Reset',M1,'encoder value']},
- {shape:'round',y:566,parts:[M1,'encoder value']}
+ {shape:'stack',y:309,parts:['Set',M1,'to run at angle',{in:180},'speed',{in:50}]},
+ {shape:'stack',y:383,parts:['Reset',M1,'encoder value']},
+ {shape:'round',y:438,parts:[M1,'encoder value']}
 ]);
 /* ===== Biến & danh sách (giống Scratch) ===== */
 const vars=[],lists=[],LCOL='#ff661a';

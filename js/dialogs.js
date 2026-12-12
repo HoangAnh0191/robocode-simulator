@@ -17,7 +17,7 @@ function okDlg(){
     const old=dold;closeDlg();if(name!==old){renameName(k,old,name);commit()}return;
   }
   if(arr.includes(name)){$('#dmsg').textContent='That name already exists.';return}
-  arr.push(name);closeDlg();if(cur==='variables')drawPalette(true);
+  arr.push(name);closeDlg();if(cur==='variables')drawPalette(true);if(window.renderWatchers)renderWatchers();
 }
 $('#blocks').addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(!b)return;if(b.dataset.act==='block')openMB();else openDlg(b.dataset.act)});
 $('#dok').addEventListener('click',okDlg);$('#dc').addEventListener('click',closeDlg);$('#dx').addEventListener('click',closeDlg);
@@ -32,7 +32,8 @@ const OPTS={
  font:['default','medium','large','extra large','super large'],onoff:['ON','OFF'],
  lamp:['red','green','blue','yellow','purple','cyan','white','off'],
  task:['task 1','task 2','task 3','task 4'],note:NOTE_NAMES,
- csense:['red (1)','green (2)','blue (3)','yellow (4)','black (5)','white (6)']
+ csense:['red (1)','green (2)','blue (3)','yellow (4)','black (5)','white (6)'],
+ math:['abs','floor','ceiling','sqrt','sin','cos','tan','asin','acos','atan','ln','log','e ^','10 ^']
 };
 const optsOf=k=>k==='var'?vars:k==='list'?lists:OPTS[k]||[];
 const inWs=el=>!!el.closest('.ws');
@@ -114,6 +115,9 @@ function renameName(k,old,nw){
   wsc.querySelectorAll('.sel[data-vk="'+k+'"]').forEach(x=>{if(x.textContent===old){x.textContent=nw;changed.push(x.closest('.blk'))}});
   changed.forEach(reshapeUp);relayoutAll(changed);
   if(cur==='variables')drawPalette(true);
+  if(k==='var'&&old in RT.vars){RT.vars[nw]=RT.vars[old];delete RT.vars[old]}
+  if(k==='list'&&old in RT.lists){RT.lists[nw]=RT.lists[old];delete RT.lists[old]}
+  if(window.renderWatchers)renderWatchers();
 }
 function deleteName(k,name){
   const arr=k==='var'?vars:lists;arr.splice(arr.indexOf(name),1);const touched=[];
@@ -128,6 +132,8 @@ function deleteName(k,name){
   });
   relayoutAll(touched);
   if(cur==='variables')drawPalette(true);
+  if(k==='var')delete RT.vars[name];else delete RT.lists[name];
+  if(window.renderWatchers)renderWatchers();
 }
 let mn=null;
 const closeMenu=()=>{if(mn){mn.remove();mn=null}};

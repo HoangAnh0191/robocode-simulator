@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C6 RCU Documentation</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 30px 20px;
+        background-color: #f9f9f9;
+      }
+      .container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+      h2 {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-top: 50px;
+        font-size: 28px;
+      }
+      h3 {
+        margin-top: 35px;
+        font-size: 20px;
+        color: #2c3e50;
+      }
+      /* CSS mới cho các khối lệnh dạng text */
+      .block-text {
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 16px;
+        font-weight: bold;
+        color: #2c3e50;
+        background-color: #f1f5f9;
+        padding: 10px 15px;
+        border-radius: 6px;
+        border: 2px solid #cbd5e1;
+        display: inline-block;
+        margin: 15px 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      p {
+        margin-bottom: 25px;
+        color: #444;
+      }
+      hr {
+        border: 0;
+        height: 1px;
+        background: #ddd;
+        margin: 40px 0;
+      }
+      .info-box {
+        background-color: #eef5ff;
+        border-left: 4px solid #2f8ef4;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 4px 4px 0;
+      }
+      .info-box ul {
+        margin-top: 10px;
+        margin-bottom: 0;
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2><span style="color: rgb(96, 27, 222)">RCU</span></h2>
+
+      <h3>C6 RCU (task 1)</h3>
+      <div class="block-text">( C6 RCU (task 1) ]</div>
+      <p>
+        The starting block of the program. When the program is running, the
+        program below it will be executed.
+      </p>
+
+      <h3>Is left button pressed?</h3>
+      <div class="block-text">&lt; Is left button pressed? &gt;</div>
+      <p>This block detects if the left button is pressed.</p>
+
+      <h3>Is right button pressed?</h3>
+      <div class="block-text">&lt; Is right button pressed? &gt;</div>
+      <p>This block detects if the right button is pressed.</p>
+
+      <h3>Reset timer</h3>
+      <div class="block-text">[ Reset timer ]</div>
+      <p>Reset the timer to zero</p>
+
+      <h3>Timer (ms)</h3>
+      <div class="block-text">( Timer (ms) )</div>
+      <p>
+        This block is used to get the timer value. The unit of the return value
+        is milliseconds.
+      </p>
+
+      <h3>MIC volume</h3>
+      <div class="block-text">( MIC volume )</div>
+      <p>
+        It is used to get the ambient volume value detected by the built-in
+        microphone. The range is 0~4095, and the return value has no specific
+        unit.
+      </p>
+
+      <h3>Set address (1) in (50)</h3>
+      <div class="block-text">[ Set address (1) in (50) ]</div>
+      <p>
+        This block is used to modify the controller address data value, the
+        valid value range is 0~4095.
+      </p>
+
+      <h3>Address (1)</h3>
+      <div class="block-text">( Address (1) )</div>
+      <p>
+        This block is used to get the data value of a specific address of the
+        controller.
+      </p>
+
+      <h3>Send Serial Data (255) in (9600) Baud</h3>
+      <div class="block-text">[ Send Serial Data (255) in (9600) Baud ]</div>
+      <p>
+        This block is used to send data via the serial port (the E6 controller
+        only has the P8 port as a serial port).
+      </p>
+
+      <h3>Serial Data in (9600) Baud</h3>
+      <div class="block-text">( Serial Data in (9600) Baud )</div>
+      <p>
+        This block is used to get data received via serial port (the E6
+        controller only has the P8 port as a serial port).
+      </p>
+
+      <h3>Battery voltage</h3>
+      <div class="block-text">( Battery voltage )</div>
+      <p>
+        This block is used to get the current controller voltage value (unit:
+        0.1V).
+      </p>
+
+      <hr />
+
+      <h2><span style="color: rgba(214, 92, 213, 1)">Play</span></h2>
+
+      <h3>Play note (High Do) Hz for (1) secs</h3>
+      <div class="block-text">[ Play note (High Do) Hz for (1) secs ]</div>
+      <p>
+        This block makes the controller's built-in buzzer play a tone sound for
+        a certain period.
+      </p>
+
+      <h3>Buzzer (on)</h3>
+      <div class="block-text">[ Buzzer (on) ]</div>
+      <p>
+        This block turns the controller's built-in buzzer on or off
+        continuously.
+      </p>
+
+      <hr />
+
+      <h2><span style="color: #2f8ef4">Motor</span></h2>
+
+      <h3>Set (M1) to run (clockwise)</h3>
+      <div class="block-text">[ Set (M1) to run (clockwise) ]</div>
+      <p>
+        This block can change the direction of the motor's rotation. The default
+        direction is clockwise.
+      </p>
+
+      <h3>(M1) runs at speed (50)</h3>
+      <div class="block-text">[ (M1) runs at speed (50) ]</div>
+      <p>
+        This block makes the motor rotate continuously at a specified speed.
+      </p>
+
+      <h3>Set (M1) to run at angle (90) speed (50)</h3>
+      <div class="block-text">[ Set (M1) to run at angle (90) speed (50) ]</div>
+      <p>
+        This block can make the motor rotate at a specified angle. Unlike "(M1)
+        runs at angle (180) speed (50)", and this is a non-blocking module.
+      </p>
+
+      <h3>(M1) runs at angle (90) speed (50)</h3>
+      <div class="block-text">[ (M1) runs at angle (90) speed (50) ]</div>
+      <p>
+        This block makes the motor rotate continuously for a specified angle
+        (one circle is a 360-degree motor encoder). This is a blocking module.
+      </p>
+
+      <h3>Reset (M1) encoder value</h3>
+      <div class="block-text">[ Reset (M1) encoder value ]</div>
+      <p>This block resets the recorded motor encoder value to zero.</p>
+
+      <h3>(M1) encoder value</h3>
+      <div class="block-text">( (M1) encoder value )</div>
+      <p>This block can get the recorded motor encoder value.</p>
+
+      <hr />
+
+      <h2><span style="color: #e746a4">Double Motor</span></h2>
+
+      <h3>Move (forward) at speed (50) for (1) secs</h3>
+      <div class="block-text">
+        [ Move (forward) at speed (50) for (1) secs ]
+      </div>
+      <p>
+        This block can move the chassis with two motors for a few seconds. When
+        the direction is set to left and right, the motors on both sides will
+        rotate counterclockwise. The speed range is -100~100. When the speed is
+        negative, the direction is reverse (i.e. counterclockwise).
+      </p>
+
+      <h3>forward to move (180) degrees at (50)</h3>
+      <div class="block-text">[ forward to move (180) degrees at (50) ]</div>
+      <p>
+        This block can move the chassis with two motors to a specified angle and
+        at a specified speed, with the left motor as the reference.
+      </p>
+
+      <h3>Move (forward) at speed (50)</h3>
+      <div class="block-text">[ Move (forward) at speed (50) ]</div>
+      <p>
+        This block enables the chassis with two motors to move continuously.
+      </p>
+
+      <h3>Stop moving</h3>
+      <div class="block-text">[ Stop moving ]</div>
+      <p>This block stops the chassis with two motors from moving.</p>
+
+      <h3>Move at speed of left (50), right (50) for (1) secs</h3>
+      <div class="block-text">
+        [ Move at speed of left (50), right (50) for (1) secs ]
+      </div>
+      <p>
+        This block makes the chassis of the left and right motors move at a
+        certain speed for a certain time.
+      </p>
+
+      <h3>Move at speed of left (50), right (50)</h3>
+      <div class="block-text">[ Move at speed of left (50), right (50) ]</div>
+      <p>
+        This block makes the chassis with the left and right motors move at a
+        certain speed. Their chassis will maintain this speed until the set
+        speed is changed.
+      </p>
+
+      <h3>Start with (50) % left power, (50) % right power</h3>
+      <div class="block-text">
+        [ Start with (50) % left power, (50) % right power ]
+      </div>
+      <p>
+        This block makes the chassis with the left and right motors start at a
+        certain power, and does not have a calibration function.
+      </p>
+
+      <h3>Set max power with M1 (100) %, M2 (100) %, M3 (100) %, M4 (100) %</h3>
+      <div class="block-text">
+        [ Set max power with M1 (100) %, M2 (100) %, M3 (100) %, M4 (100) % ]
+      </div>
+      <p>
+        This block can change the maximum power of the motors, which can reduce
+        the difference between the motors.
+      </p>
+
+      <h3>Set left (M1) right (M2) motor rotation to (both clockwise)</h3>
+      <div class="block-text">
+        [ Set left (M1) right (M2) motor rotation to (both clockwise) ]
+      </div>
+      <p>
+        This block can used to set the ports and rotation direction of the
+        chassis with two motors. By default, the left motor is M1 and the right
+        is M2, and the rotation direction does not change. After setting, make
+        sure the motors are consistent on the left and right, and the robot will
+        move forward when the speed is positive.
+      </p>
+
+      <hr />
+
+      <h2><span style="color: rgba(18, 187, 239, 1)">Sensor</span></h2>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)"
+          >Set Color Lamp (P1) to (yellow)</span
+        >
+      </h3>
+      <div class="block-text">[ Set Color Lamp (P1) to (yellow) ]</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >The block is used to turn the color lamp on and off.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)">Touch Sensor (P1) pressed?</span>
+      </h3>
+      <div class="block-text">&lt; Touch Sensor (P1) pressed? &gt;</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >The block detects whether the touch sensor is pressed. If the
+          condition is met, it returns "true", otherwise it returns
+          "false".</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)">Light Sensor (P1) LED (on)</span>
+      </h3>
+      <div class="block-text">[ Light Sensor (P1) LED (on) ]</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >The block turns the light of the photoelectric sensor (light sensor)
+          on or off. After it is turned off, it can act as a "light-sensitive
+          sensor" to receive ambient light.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)"
+          >Light Sensor (P1) numeric value</span
+        >
+      </h3>
+      <div class="block-text">&lt; Light Sensor (P1) numeric value &gt;</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >The block detects whether the photoelectric sensor is less than the
+          set threshold at this time, and returns "true" if the condition is
+          met, otherwise it returns "false".</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)">Light Sensor (P1) value</span>
+      </h3>
+      <div class="block-text">( Light Sensor (P1) value )</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >The block obtains the value of the photoelectric sensor and returns a
+          value between 0 and 4095.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)"
+          >Ultrasonic Sensor (P1) distance (<) (10)</span
+        >
+      </h3>
+      <div class="block-text">
+        &lt; Ultrasonic Sensor (P1) distance (&lt;) (10) &gt;
+      </div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >This block detects the distance value of the ultrasonic sensor and
+          returns "true" if the condition is met, otherwise, it returns
+          "false".</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)">Ultrasonic Sensor (P1) value</span>
+      </h3>
+      <div class="block-text">( Ultrasonic Sensor (P1) value )</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >This block obtains the distance between the ultrasonic sensor and the
+          obstacle in centimeters.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)"
+          >Color Sensor (P1) detects as (red)</span
+        >
+      </h3>
+      <div class="block-text">&lt; Color Sensor (P1) detects as (red) &gt;</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >This block detects whether the color sensor recognizes the specified
+          color. It can recognize 6 different colors.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)"
+          >Color Sensor (P1) detects (G-value)</span
+        >
+      </h3>
+      <div class="block-text">( Color Sensor (P1) detects (G-value) )</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >This block can be used to obtain the RGB value of the object
+          recognized by the color sensor, etc.</span
+        >
+      </p>
+
+      <h3>
+        <span style="color: rgb(38, 38, 38)">Color Sensor (P1) value</span>
+      </h3>
+      <div class="block-text">( Color Sensor (P1) value )</div>
+      <p>
+        <span style="color: rgb(38, 38, 38)"
+          >This block gets the value of the color sensor. The numbers 1 to 6
+          correspond to red, green, blue, yellow, black and white.</span
+        >
+      </p>
+
+      <hr />
+
+      <h2><span style="color: #7e45e8">Show</span></h2>
+
+      <h3>Reset screen to (red)</h3>
+      <div class="block-text">[ Reset screen to (red) ]</div>
+      <p>
+        This block can clear the screen display and set the background color to
+        the specified color.
+      </p>
+
+      <h3>Set font size to (default)</h3>
+      <div class="block-text">[ Set font size to (default) ]</div>
+      <p>This block can change the font size displayed on the screen.</p>
+
+      <h3>Show digit (10) on line (1)</h3>
+      <div class="block-text">[ Show digit (10) on line (1) ]</div>
+      <p>
+        This block can be used to show a specified digit on a specified line of
+        the screen.
+      </p>
+
+      <h3>Show character (hello) on line (1)</h3>
+      <div class="block-text">[ Show character (hello) on line (1) ]</div>
+      <p>
+        This block can be used to show characters on a specified line of the
+        screen.
+      </p>
+
+      <h3>Show digit (10) on X (1) Y (1) color (yellow) background (black)</h3>
+      <div class="block-text">
+        [ Show digit (10) on X (1) Y (1) color (yellow) background (black) ]
+      </div>
+      <p>
+        This block can be used to display numbers at specified coordinates, and
+        change the display color and background color of the numbers.
+      </p>
+
+      <h3>
+        Show character (hello) on X (1) Y (1) color (yellow) background (black)
+        transparent (yes)
+      </h3>
+      <div class="block-text">
+        [ Show character (hello) on X (1) Y (1) color (yellow) background
+        (black) transparent (yes) ]
+      </div>
+      <p>
+        This block can be used to display characters at specified coordinates.
+        You can change the character's display color, background, and
+        transparency. If transparent is set, the background will not be
+        displayed.
+      </p>
+
+      <h3>Show image (a.jpg) on X (1) Y (1) at (0)%</h3>
+      <div class="block-text">
+        [ Show image (a.jpg) on X (1) Y (1) at (0)% ]
+      </div>
+      <p>
+        This block can be used to display the specified image at the specified
+        coordinates on the screen. The scaling ratio can be set to
+        <span style="color: #df2a3f">0/1/2</span>, corresponding to
+        <span style="color: #df2a3f"
+          >"no scaling", "zooming 1/2", and "zooming 1/4".</span
+        >
+      </p>
+
+      <h3>
+        Show 10-digit positive value (1234567890) color (yellow) background
+        (black) on line (1)
+      </h3>
+      <div class="block-text">
+        [ Show 10-digit positive value (1234567890) color (yellow) background
+        (black) on line (1) ]
+      </div>
+      <p>
+        This block can be used to display a specified 10-digit positive number
+        on a certain line of the screen, and its display color and background
+        can be changed.
+      </p>
+
+      <h3>
+        Show 10-digit floating point (1234567890) on line (1) color (yellow)
+        background (black)
+      </h3>
+      <div class="block-text">
+        [ Show 10-digit floating point (1234567890) on line (1) color (yellow)
+        background (black) ]
+      </div>
+      <p>
+        This block can be used to display a specified 10-digit floating point
+        number on a certain line of the screen, and its display color and
+        background can be changed.
+      </p>
+
+      <h3>Draw point on X (1) Y (1) in color (yellow)</h3>
+      <div class="block-text">
+        [ Draw point on X (1) Y (1) in color (yellow) ]
+      </div>
+      <p>
+        This block can be used to draw a point on the screen, 1 pixel in size.
+      </p>
+
+      <h3>
+        Drag segment on X (1) Y (1) with angle (45) length (10) color (yellow)
+      </h3>
+      <div class="block-text">
+        [ Drag segment on X (1) Y (1) with angle (45) length (10) color (yellow)
+        ]
+      </div>
+      <p>
+        This block can be used to draw a line on the screen, setting the
+        coordinates as the starting point of the line and the width as 1 pixel.
+      </p>
+
+      <h3>Draw circle on x: (10) y:(10) with radius color (yellow)</h3>
+      <div class="block-text">
+        [ Draw circle on x: (10) y:(10) with radius color (yellow) ]
+      </div>
+      <p>
+        This block can be used to draw a circle on the screen, setting the
+        coordinates as the circle's center.
+      </p>
+
+      <h3>
+        Draw rectangle on x: (10) y: (10) with width (50) height (50) line width
+        (2) color (yellow)
+      </h3>
+      <div class="block-text">
+        [ Draw rectangle on x: (10) y: (10) with width (50) height (50) line
+        width (2) color (yellow) ]
+      </div>
+      <p>
+        This block can be used to draw a hollow rectangle on the screen, with
+        the coordinates set to the rectangle's upper left corner.
+      </p>
+
+      <h3>
+        Draw solid rectangle on x: (10) y: (10) with width (50) height (50)
+        color (yellow)
+      </h3>
+      <div class="block-text">
+        [ Draw solid rectangle on x: (10) y: (10) with width (50) height (50)
+        color (yellow) ]
+      </div>
+      <p>
+        This block can be used to draw a solid rectangle on the screen, with the
+        coordinates set to the rectangle's upper left corner.
+      </p>
+
+      <hr />
+
+      <h2><span style="color: rgba(18, 187, 239, 1)">Wireless</span></h2>
+
+      <h3>Send Bluetooth Data (50)</h3>
+      <div class="block-text">[ Send Bluetooth Data (50) ]</div>
+      <p>
+        This block allows the controller to send data via Bluetooth, with a
+        valid range of 0 to 255. Bluetooth pairing is required first so that the
+        host and slave can send data to each other.
+      </p>
+
+      <h3>Get Bluetooth Data</h3>
+      <div class="block-text">( Get Bluetooth Data )</div>
+      <p>
+        This block can get the data received by the controller's Bluetooth
+        module.
+      </p>
+
+      <h3>App key code</h3>
+      <div class="block-text">( App key code )</div>
+      <p>
+        This block can get the key code sent by the mobile app and correspond to
+        multiple keys in the "key value".
+      </p>
+
+      <h3>App key value</h3>
+      <div class="block-text">( App key value )</div>
+      <p>
+        This block can get the key value sent by the mobile app. Each key
+        corresponds to a key value.
+      </p>
+
+      <h3>Bluetooth handle value</h3>
+      <div class="block-text">( Bluetooth handle value )</div>
+      <p>
+        This block gets the key value of the Bluetooth handle connected to the
+        controller.
+      </p>
+
+      <h3>Bluetooth handle code</h3>
+      <div class="block-text">( Bluetooth handle code )</div>
+      <p>
+        This block gets the key code of the Bluetooth handle connected to the
+        controller.
+      </p>
+
+      <h3>Bluetooth handle rocker direction (left) axis (X-axis)</h3>
+      <div class="block-text">
+        ( Bluetooth handle rocker direction (left) axis (X-axis) )
+      </div>
+      <p>
+        This block can obtain the left and right direction data of the x and y
+        axes of the Bluetooth handle connected to the controller.
+      </p>
+
+      <h3>App voice recognition (hello)</h3>
+      <div class="block-text">&lt; App voice recognition (hello) &gt;</div>
+      <p>
+        This block detects whether the mobile app connected to the controller
+        recognizes the specified word.
+      </p>
+
+      <hr />
+
+      <h2><span style="color: rgb(77, 151, 255)">Steering Engine</span></h2>
+
+      <h3>Set Mini Servo ( Channel (1) ) angle (135)</h3>
+      <div class="block-text">
+        [ Set Mini Servo ( Channel (1) ) angle (135) ]
+      </div>
+
+      <div class="info-box">
+        <strong>Info:</strong><br />
+        This block can make the mini servo rotate to a specified angle.<br />
+        Regarding the channels of the servos,
+        <strong>channels 1, 2, and 3</strong> correspond to
+        <strong>the ports of different controller models:</strong>
+        <ul>
+          <li>E6-RCU: P4, P5, P6</li>
+          <li>M6-RCU: P3, P4, P5</li>
+          <li>C6-RCU: P2, P3, P4</li>
+          <li>M5-RCU: P1, P2</li>
+        </ul>
+      </div>
+
+      <h3>Set Mini Servo ( Channel (1) ) angle (135) for (1000) ms</h3>
+      <div class="block-text">
+        [ Set Mini Servo ( Channel (1) ) angle (135) for (1000) ms ]
+      </div>
+      <p>
+        <span style="color: rgb(223, 42, 63)"
+          >This block allows the mini servo to adjust its speed and rotate at a
+          specified angle within a specified time.</span
+        >
+      </p>
+
+      <h3>Reset Digital Servo</h3>
+      <div class="block-text">[ Reset Digital Servo ]</div>
+      <p>This block can reset the digital servos.</p>
+
+      <h3>
+        Set Digital Servo (P1) to (Power-on reset mode - OFF) speed (0) angle
+        (0)
+      </h3>
+      <div class="block-text">
+        [ Set Digital Servo (P1) to (Power-on reset mode - OFF) speed (0) angle
+        (0) ]
+      </div>
+      <p>
+        <span style="color: rgb(223, 42, 63)"
+          >This block can turn on or off the power-on reset mode of the digital
+          servo and specify the reset speed and angle.</span
+        >
+      </p>
+
+      <h3>Set Digital Servo (P1) angle (90) for (1000) ms</h3>
+      <div class="block-text">
+        [ Set Digital Servo (P1) angle (90) for (1000) ms ]
+      </div>
+      <p>
+        <span style="color: rgb(223, 42, 63)"
+          >This block makes the digital servo rotate at the specified angle for
+          the specified time.</span
+        >
+      </p>
+
+      <h3>Set Digital Servo (P1) angle (90) speed (50)</h3>
+      <div class="block-text">
+        [ Set Digital Servo (P1) angle (90) speed (50) ]
+      </div>
+      <p>
+        This block makes the digital servo rotate at a specified angle at a
+        specified speed.
+      </p>
+
+      <h3>Set Digital Servo (P1) target code (360) speed (50)</h3>
+      <div class="block-text">
+        [ Set Digital Servo (P1) target code (360) speed (50) ]
+      </div>
+      <p>
+        This block makes the digital servo rotate to the specified encoding
+        position at the specified speed.
+      </p>
+
+      <h3>Set Servo Motor (Channel (1)）angle (90)</h3>
+      <div class="block-text">[ Set Servo Motor (Channel (1)）angle (90) ]</div>
+      <p>This block makes the servo motor rotate at the specified angle.</p>
+
+      <h3>Set Servo Motor (Channel (1)）angle (90) for (1000) ms</h3>
+      <div class="block-text">
+        [ Set Servo Motor (Channel (1)）angle (90) for (1000) ms ]
+      </div>
+      <p>
+        <span style="color: rgb(223, 42, 63)"
+          >This block makes the servo motor rotate by the specified angle for
+          the specified time.</span
+        >
+      </p>
+    </div>
+  </body>
+</html>

@@ -24,6 +24,49 @@ $('#fname').addEventListener('input', () => {
   $('.proj em').textContent = $('#fname').value.trim() || 'Project 1';
 });
 
+/* Chọn mô hình, cảm biến & cổng kết nối */
+function drawWires() {
+  const stg = $('#stage'), svg = $('#wires');
+  if (!stg || !svg) return;
+  const sr = stg.getBoundingClientRect();
+  let d = '';
+  const rel = el => { const r = el.getBoundingClientRect(); return { l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top, cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 }; };
+  if (!$('#fanModel').hidden) {
+    const f = rel($('#fanModel')), m = rel($(`#portsM [data-m="${RT.motorPort}"]`)), y = Math.max(f.b, m.b) + 18;
+    d += `<path d="M${f.cx},${f.b}V${y}H${m.cx}V${m.b}"/>`;
+  }
+  if (!$('#extBtn').hidden) {
+    const b = rel($('#extBtn')), p = rel($(`#portsP [data-p="${RT.btnPort}"]`)), y = p.t - 18;
+    d += `<path d="M${b.cx},${b.t}V${y}H${p.cx}V${p.t}"/>`;
+  }
+  svg.innerHTML = d;
+}
+$('#modelSel').addEventListener('change', () => {
+  const on = $('#modelSel').value === 'fan';
+  $('#fanModel').hidden = !on;
+  $('#portsM').hidden = !on;
+  requestAnimationFrame(drawWires);
+});
+$('#sensorSel').addEventListener('change', () => {
+  const on = $('#sensorSel').value === 'btn';
+  $('#extBtn').hidden = !on;
+  $('#portsP').hidden = !on;
+  requestAnimationFrame(drawWires);
+});
+$('#portsP').addEventListener('click', e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  RT.btnPort = b.dataset.p;
+  $('#portsP').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  drawWires();
+});
+$('#portsM').addEventListener('click', e => {
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  RT.motorPort = b.dataset.m;
+  $('#portsM').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  drawWires();
+});
+if (window.ResizeObserver) new ResizeObserver(drawWires).observe($('#stage'));
+
 /* ===== Hộp thoại Make a Block ===== */
 let mbParts = [], mbSel = 0;
 function renderMB() {
@@ -63,7 +106,6 @@ function posMtr() {
 }
 function openMB() {
   mbParts = [{ k: 'l', t: 'block name' }]; mbSel = 0;
-  $('#mwarp').checked = false;
   $('#mbd').classList.add('on');
   renderMB();
   setTimeout(() => { const i = $('#mproto input'); if (i) { i.focus(); i.select(); } }, 30);
@@ -86,7 +128,7 @@ document.querySelectorAll('.mcard').forEach(c => c.addEventListener('click', () 
 }));
 $('#mok').addEventListener('click', () => {
   const parts = mbParts.map(p => ({ k: p.k, t: p.t.trim() || (p.k === 'l' ? 'label' : 'arg') }));
-  const cb = { id: 'cb_' + Date.now().toString(36), warp: $('#mwarp').checked, parts };
+  const cb = { id: 'cb_' + Date.now().toString(36), parts };
   CBS.push(cb);
   const def = defineDef(cb), cat = CATS.find(x => x.id === 'myblocks');
   const el = mk(def, cat, -1); el._def = def;
