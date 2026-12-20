@@ -136,7 +136,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .sim .run{pointer-events:auto}
 .sim .rb{pointer-events:none}
 .stage [hidden]{display:none!important}
-.fan-wrap{position:relative;z-index:1;width:min(12cqw,62px,16vh);aspect-ratio:220/380;flex:none;margin:min(11cqw,56px,14vh) min(11cqw,56px,14vh) 0;align-self:flex-start}
+.fan-wrap{position:relative;z-index:1;pointer-events:auto;cursor:pointer;width:min(12cqw,62px,16vh);aspect-ratio:220/380;flex:none;margin:min(11cqw,56px,14vh) min(11cqw,56px,14vh) 0;align-self:flex-start}
 .fan-motor{width:100%;height:100%;display:block;user-select:none}
 .fan-blade{position:absolute;left:-91.41%;top:-3.74%;width:282.83%;height:64.33%;transform-origin:50% 50%;user-select:none}
 .ext-btn{position:relative;z-index:1;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;width:min(16cqw,82px,18vh);flex:none;touch-action:none;user-select:none}

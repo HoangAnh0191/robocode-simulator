@@ -31,11 +31,11 @@ function drawWires() {
   const sr = stg.getBoundingClientRect();
   let d = '';
   const rel = el => { const r = el.getBoundingClientRect(); return { l: r.left - sr.left, r: r.right - sr.left, t: r.top - sr.top, b: r.bottom - sr.top, cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 }; };
-  if (!$('#fanModel').hidden) {
+  if (!$('#fanModel').hidden && RT.motorPort) {
     const f = rel($('#fanModel')), m = rel($(`#portsM [data-m="${RT.motorPort}"]`)), y = Math.max(f.b, m.b) + 18;
     d += `<path d="M${f.cx},${f.b}V${y}H${m.cx}V${m.b}"/>`;
   }
-  if (!$('#extBtn').hidden) {
+  if (!$('#extBtn').hidden && RT.btnPort) {
     const b = rel($('#extBtn')), p = rel($(`#portsP [data-p="${RT.btnPort}"]`)), y = p.t - 18;
     d += `<path d="M${b.cx},${b.t}V${y}H${p.cx}V${p.t}"/>`;
   }
@@ -43,15 +43,25 @@ function drawWires() {
 }
 $('#modelSel').addEventListener('change', () => {
   const on = $('#modelSel').value === 'fan';
+  RT.motorPort = '';
   $('#fanModel').hidden = !on;
-  $('#portsM').hidden = !on;
+  $('#portsM').hidden = true;
+  $('#portsM').querySelectorAll('button').forEach(x => x.classList.remove('on'));
   requestAnimationFrame(drawWires);
 });
 $('#sensorSel').addEventListener('change', () => {
   const on = $('#sensorSel').value === 'btn';
+  RT.btnPort = '';
   $('#extBtn').hidden = !on;
-  $('#portsP').hidden = !on;
+  $('#portsP').hidden = true;
+  $('#portsP').querySelectorAll('button').forEach(x => x.classList.remove('on'));
   requestAnimationFrame(drawWires);
+});
+$('#fanModel').addEventListener('click', () => {
+  if (!$('#fanModel').hidden) $('#portsM').hidden = false;
+});
+$('#extBtn').addEventListener('click', () => {
+  if (!$('#extBtn').hidden) $('#portsP').hidden = false;
 });
 $('#portsP').addEventListener('click', e => {
   const b = e.target.closest('button[data-p]'); if (!b) return;

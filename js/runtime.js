@@ -1,5 +1,5 @@
 /* ===== runtime.js: chạy mô phỏng chương trình trên robot ===== */
-const RT = { on: false, id: 0, vars: {}, lists: {}, timer0: 0, btnL: false, btnR: false, extBtn: false, btnPort: 'P1', motorPort: 'M1', fanDeg: 0, fanRaf: 0, motors: {}, osc: null, ac: null };
+const RT = { on: false, id: 0, vars: {}, lists: {}, timer0: 0, btnL: false, btnR: false, extBtn: false, btnPort: '', motorPort: '', fanDeg: 0, fanRaf: 0, motors: {}, osc: null, ac: null };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const NOTE_FREQ = [
   262, 294, 330, 349, 392, 440, 494,
@@ -122,7 +122,7 @@ function scrLine(line, txt, right) {
     sp.remove();
     const w = row.clientWidth || scr.clientWidth - 4;
     const cols = Math.max(8, Math.floor(w / cw));
-    const s = String(txt ?? ''), buf = row.textContent.padEnd(cols, ' ').slice(0, cols).split('');
+    const s = String(txt ?? ''), buf = (right ? '' : row.textContent).padEnd(cols, ' ').slice(0, cols).split('');
     const start = right ? Math.max(0, cols - s.length) : 0;
     for (let i = 0; i < s.length && start + i < cols; i++) buf[start + i] = s[i];
     row.style.letterSpacing = ((w - cols * cw) / cols).toFixed(2) + 'px';
